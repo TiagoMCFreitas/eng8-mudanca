@@ -10,8 +10,20 @@
             text-align: center;
             margin-top: 100px;
             position: relative;
+            overflow-x: hidden; 
         }
         
+        .shake-active {
+            animation: screenShake 0.3s ease-in-out infinite;
+        }
+
+        @keyframes screenShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-8px); }
+        }
+
         .easter-egg {
             position: fixed;
             top: 20px;
@@ -60,9 +72,11 @@
     </style>
 </head>
 <body>
-    <h1>Bem-vindo(a) ao Portal da Organização</h1>
-    <p>Site em manutenção, volte em breve!</p>
-    
+    <div id="page-wrapper">
+        <h1>Bem-vindo(a) ao Portal da Organização</h1>
+        <p>Site em manutenção, volte em breve!</p>
+    </div>
+
     <div class="easter-egg" onclick="activatePower()" title="⚡">⚡</div>
     
     <div class="power-message" id="powerMessage">
@@ -78,6 +92,9 @@
         let powerActivated = false;
         let musicTimer;
         let timeLeft = 20;
+
+   
+        const pageWrapper = document.getElementById('page-wrapper');
 
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('youtube-player', {
@@ -106,6 +123,9 @@
         }
 
         function onPlayerStateChange(event) {   
+            if (event.data === YT.PlayerState.ENDED) {
+                stopMusic();
+            }
         }
 
         function activatePower() {
@@ -113,6 +133,9 @@
             
             powerActivated = true;
             
+         
+            pageWrapper.classList.add('shake-active');
+
             const message = document.getElementById('powerMessage');
             message.style.display = 'block';
             
@@ -134,10 +157,15 @@
                 
             } else {
                 powerActivated = false;
+            
+                pageWrapper.classList.remove('shake-active');
             }
         }
 
         function stopMusic() {
+          
+            pageWrapper.classList.remove('shake-active');
+
             if (player && player.pauseVideo) {
                 player.pauseVideo();
             }
