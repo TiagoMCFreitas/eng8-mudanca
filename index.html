@@ -494,12 +494,12 @@
             player = new YT.Player('youtube-player', {
                 height: '1',
                 width: '1',
-                videoId: 'vRBu_RLBt1A',
+                videoId: 'N3VXYCFH13A',
                 playerVars: {
                     'autoplay': 0,
                     'controls': 0,
-                    'start': 30,
-                    'end': 50,
+                    'start': 100,
+                    'end': 120,
                     'loop': 0,
                     'modestbranding': 1,
                     'rel': 0,
@@ -603,11 +603,6 @@
             button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Entrando...';
             button.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
             
-            setTimeout(() => {
-                alert(`Bem-vindo, ${email}! Login realizado com sucesso.`);
-                button.innerHTML = 'Entrar na Plataforma';
-                button.style.background = 'linear-gradient(135deg, #8e2de2, #4a00e0)';
-            }, 2000);
         }
 
         function loginGoogle() {
